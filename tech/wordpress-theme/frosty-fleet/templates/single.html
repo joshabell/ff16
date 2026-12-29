@@ -1,0 +1,78 @@
+<!-- wp:template-part {"slug":"header","tagName":"div","className":"ff-header-wrap"} /-->
+
+<!-- wp:group {"tagName":"main","className":"ff-main","style":{"spacing":{"margin":{"top":"var:preset|spacing|60"}}},"layout":{"type":"constrained","contentSize":"1120px"}} -->
+<main class="wp-block-group ff-main" style="margin-top:var(--wp--preset--spacing--60)">
+	<!-- wp:columns {"className":"ff-layout","style":{"spacing":{"blockGap":{"left":"var:preset|spacing|60","top":"var:preset|spacing|50"}}}} -->
+	<div class="wp-block-columns ff-layout">
+		<!-- wp:column {"width":"68%","className":"ff-layout__main"} -->
+		<div class="wp-block-column ff-layout__main" style="flex-basis:68%">
+			<!-- wp:group {"tagName":"article","className":"ff-card ff-article","layout":{"type":"default"}} -->
+			<article class="wp-block-group ff-card ff-article">
+				<!-- wp:group {"className":"ff-card__body","layout":{"type":"default"},"style":{"spacing":{"blockGap":"0.75rem"}}} -->
+				<div class="wp-block-group ff-card__body">
+					<!-- wp:post-terms {"term":"category"} /-->
+					<!-- wp:post-title {"level":1} /-->
+					<!-- wp:group {"className":"ff-meta","layout":{"type":"flex","flexWrap":"wrap"},"style":{"spacing":{"blockGap":"0.5rem"}}} -->
+					<div class="wp-block-group ff-meta">
+						<!-- wp:post-date /-->
+						<!-- wp:post-author-name {"isLink":false} /-->
+					</div>
+					<!-- /wp:group -->
+				</div>
+				<!-- /wp:group -->
+				<!-- wp:post-featured-image {"className":"ff-article__image"} /-->
+				<!-- wp:post-content {"className":"ff-card__body ff-content","layout":{"type":"default"}} /-->
+				<!-- wp:post-terms {"term":"post_tag","prefix":"Tagged: ","className":"ff-card__body ff-tags"} /-->
+			</article>
+			<!-- /wp:group -->
+
+			<!-- wp:group {"tagName":"nav","className":"ff-post-nav","ariaLabel":"Post navigation","layout":{"type":"flex","justifyContent":"space-between","flexWrap":"wrap"},"style":{"spacing":{"margin":{"top":"var:preset|spacing|40"}}}} -->
+			<nav class="wp-block-group ff-post-nav" aria-label="Post navigation" style="margin-top:var(--wp--preset--spacing--40)">
+				<!-- wp:post-navigation-link {"type":"previous","showTitle":true,"label":"Older","arrow":"arrow"} /-->
+				<!-- wp:post-navigation-link {"showTitle":true,"label":"Newer","arrow":"arrow"} /-->
+			</nav>
+			<!-- /wp:group -->
+
+			<!-- wp:comments {"className":"ff-comments"} -->
+			<div class="wp-block-comments ff-comments">
+				<!-- wp:comments-title {"level":2,"fontSize":"large"} /-->
+				<!-- wp:comment-template -->
+					<!-- wp:group {"className":"ff-comment","layout":{"type":"default"}} -->
+					<div class="wp-block-group ff-comment">
+						<!-- wp:group {"layout":{"type":"flex","flexWrap":"wrap"},"style":{"spacing":{"blockGap":"0.75rem"}}} -->
+						<div class="wp-block-group">
+							<!-- wp:comment-author-name {"fontSize":"small"} /-->
+							<!-- wp:comment-date {"fontSize":"small"} /-->
+						</div>
+						<!-- /wp:group -->
+						<!-- wp:comment-content /-->
+						<!-- wp:group {"layout":{"type":"flex"},"style":{"spacing":{"blockGap":"1rem"}}} -->
+						<div class="wp-block-group">
+							<!-- wp:comment-reply-link {"fontSize":"small"} /-->
+							<!-- wp:comment-edit-link {"fontSize":"small"} /-->
+						</div>
+						<!-- /wp:group -->
+					</div>
+					<!-- /wp:group -->
+				<!-- /wp:comment-template -->
+				<!-- wp:comments-pagination -->
+					<!-- wp:comments-pagination-previous /-->
+					<!-- wp:comments-pagination-numbers /-->
+					<!-- wp:comments-pagination-next /-->
+				<!-- /wp:comments-pagination -->
+				<!-- wp:post-comments-form /-->
+			</div>
+			<!-- /wp:comments -->
+		</div>
+		<!-- /wp:column -->
+		<!-- wp:column {"width":"32%","className":"ff-layout__side"} -->
+		<div class="wp-block-column ff-layout__side" style="flex-basis:32%">
+			<!-- wp:template-part {"slug":"sidebar","tagName":"aside"} /-->
+		</div>
+		<!-- /wp:column -->
+	</div>
+	<!-- /wp:columns -->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"div"} /-->

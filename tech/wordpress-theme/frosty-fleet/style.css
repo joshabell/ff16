@@ -1,0 +1,282 @@
+/*
+Theme Name: Frosty Fleet
+Theme URI: https://ff16.org/
+Author: Frosty Fleet 16
+Description: A simple, wintry blog theme for Cape Cod Frosty Fleet #16 in Beverly, Massachusetts. Newest posts up front, an icicle-fringed header, harbor-navy and ice colors, and a sidebar for recent posts, comments, categories and archives. Includes a dark "Night Watch" style.
+Requires at least: 6.6
+Tested up to: 7.2
+Requires PHP: 7.4
+Version: 1.0.0
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: frosty-fleet
+Tags: blog, one-column, two-columns, right-sidebar, block-patterns, full-site-editing, style-variations, custom-logo, custom-menu, threaded-comments
+*/
+
+/* ---------- page backdrop: a faint cold sky at the top ---------- */
+body {
+	background-image: linear-gradient(to bottom, var(--wp--preset--color--ice) 0, transparent 420px);
+	background-repeat: no-repeat;
+	-webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 { text-wrap: balance; }
+
+/* keep the footer at the bottom on short pages */
+.wp-site-blocks { display: flex; flex-direction: column; min-height: 100vh; }
+.admin-bar .wp-site-blocks { min-height: calc(100vh - var(--wp-admin--admin-bar--height, 32px)); }
+.wp-site-blocks > :last-child { margin-block-start: auto; }
+a { text-decoration-thickness: 1.5px; text-underline-offset: 0.18em; }
+:where(a, button, input, select, textarea):focus-visible {
+	outline: 2px solid var(--wp--preset--color--steel);
+	outline-offset: 2px;
+}
+
+/* ---------- header with icicle fringe (echoes the fleet logo) ---------- */
+.ff-header-wrap { position: relative; z-index: 2; }
+.ff-header { border-bottom: 5px solid var(--wp--preset--color--navy); }
+.ff-header-wrap::after {
+	content: "";
+	display: block;
+	height: 28px;
+	margin-bottom: -28px;
+	background-color: var(--wp--preset--color--navy);
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 28'%3E%3Cpath d='M0 0H160V1L154 1L150 24L146 1L134 1L131 12L128 1L112 1L107 28L102 1L88 1L85 15L82 1L64 1L60 20L56 1L42 1L39 10L36 1L22 1L17 26L12 1L0 1Z'/%3E%3C/svg%3E") repeat-x 0 0 / 160px 28px;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 28'%3E%3Cpath d='M0 0H160V1L154 1L150 24L146 1L134 1L131 12L128 1L112 1L107 28L102 1L88 1L85 15L82 1L64 1L60 20L56 1L42 1L39 10L36 1L22 1L17 26L12 1L0 1Z'/%3E%3C/svg%3E") repeat-x 0 0 / 160px 28px;
+	pointer-events: none;
+}
+.ff-header .wp-block-site-logo img { display: block; height: auto; }
+.ff-header .wp-block-site-title a:hover { color: var(--wp--preset--color--steel); }
+.ff-header .wp-block-navigation a:hover,
+.ff-header .wp-block-navigation .current-menu-item > a { color: var(--wp--preset--color--steel); }
+@media (max-width: 600px) {
+	.ff-header .wp-block-site-logo img { width: 48px !important; }
+	.ff-brand .wp-block-site-tagline { display: none; }
+}
+
+/* ---------- small-caps style labels ---------- */
+.ff-kicker,
+.ff-sidebar h2.ff-kicker,
+.ff-footer h2.ff-kicker {
+	font-family: var(--wp--preset--font-family--body);
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--steel);
+	margin: 0 0 0.75rem;
+}
+.ff-footer h2.ff-kicker { color: var(--wp--preset--color--ice); opacity: 0.8; }
+
+/* ---------- cards: posts, single article, sidebar panels ---------- */
+.ff-card,
+.ff-panel {
+	background: var(--wp--preset--color--paper);
+	border: 1px solid var(--wp--preset--color--rule);
+	border-radius: 10px;
+	box-shadow: 0 1px 2px rgba(18, 35, 47, 0.04), 0 8px 24px -16px rgba(18, 35, 47, 0.18);
+}
+.ff-card { overflow: hidden; }
+.ff-card__body { padding: var(--wp--preset--spacing--40) var(--wp--preset--spacing--50); }
+.ff-card > .ff-card__body + .ff-card__body { padding-top: 0; }
+.ff-card .wp-block-post-featured-image { margin: 0; }
+.ff-card .wp-block-post-featured-image img { border-radius: 0; }
+.ff-panel { padding: var(--wp--preset--spacing--40); }
+.ff-panel > :last-child { margin-bottom: 0; }
+
+.ff-posts .wp-block-post-template { display: grid; gap: var(--wp--preset--spacing--40); }
+.ff-posts .wp-block-post-template > li { margin: 0; }
+.ff-card__title { margin: 0; }
+.ff-card .wp-block-post-terms:empty { display: none; }
+
+/* Editor only: WordPress draws a big empty placeholder for posts with no
+   featured image, and lists "Uncategorized". Hide both so the editor matches
+   the live site. Choose the block in List View to reveal the placeholder. */
+.ff-card .wp-block-post-featured-image:not(.is-selected):has(.components-placeholder) { display: none; }
+.wp-block-post-terms:has(> a:only-of-type[href*="/category/uncategorized/"]) { display: none; }
+.wp-block-post-terms:has(> a:only-of-type[href*="/category/uncategorized/"]) + * { margin-block-start: 0; }
+
+/* Newest post on the front page gets a little extra presence. */
+body.home:not(.paged) .ff-posts .wp-block-post:first-child .ff-card {
+	border-top: 4px solid var(--wp--preset--color--flag);
+}
+body.home:not(.paged) .ff-posts .wp-block-post:first-child .ff-card__body::before {
+	content: "Latest";
+	display: inline-block;
+	font-size: 0.7rem;
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--paper);
+	background: var(--wp--preset--color--flag);
+	padding: 0.2em 0.6em;
+	border-radius: 3px;
+	margin-bottom: 0.2rem;
+}
+body.home:not(.paged) .ff-posts .wp-block-post:first-child .ff-card__title {
+	font-size: var(--wp--preset--font-size--xx-large) !important;
+}
+
+/* date · author */
+.ff-meta { align-items: baseline; }
+.ff-meta > * { margin: 0; }
+.ff-meta .wp-block-post-author-name::before { content: "·"; margin-right: 0.5rem; color: var(--wp--preset--color--rule); }
+
+.wp-block-post-excerpt { margin-top: 0.25rem; }
+.wp-block-post-excerpt__excerpt { margin: 0 0 0.75rem; }
+.wp-block-post-excerpt__more-text { margin: 0; }
+.wp-block-post-excerpt__more-link {
+	font-size: var(--wp--preset--font-size--small);
+	font-weight: 700;
+	text-decoration: none;
+}
+.wp-block-post-excerpt__more-link::after { content: " →"; }
+
+/* ---------- archive / search heading ---------- */
+.ff-archive-head .wp-block-query-title { margin: 0 0 0.5rem; }
+
+/* ---------- single post & page body ---------- */
+.ff-article .wp-block-post-title { margin: 0; }
+.ff-article__image { margin: 0 0 var(--wp--preset--spacing--40) !important; }
+.ff-article > * { margin-block-start: 0; }
+.ff-article > .ff-card__body:first-child { padding-bottom: var(--wp--preset--spacing--30); }
+.ff-content { padding-top: 0 !important; }
+.ff-content > :first-child { margin-block-start: 0; }
+.ff-content > * + * { margin-block-start: 1.25em; }
+.ff-content > h2, .ff-content > h3 { margin-block-start: 1.75em; }
+.ff-content img { border-radius: 6px; height: auto; }
+.ff-content .wp-block-embed iframe { border-radius: 6px; }
+.ff-content strong { color: var(--wp--preset--color--navy); }
+.ff-tags { padding-top: 0 !important; font-size: var(--wp--preset--font-size--small); }
+.ff-tags:empty { display: none; }
+
+/* PDF / file downloads (schedule cards, results) */
+.wp-block-file {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	padding: 0.85rem 1rem;
+	border: 1px dashed var(--wp--preset--color--steel);
+	border-radius: 8px;
+	background: var(--wp--preset--color--frost);
+}
+.wp-block-file:not(.wp-element-button) { font-size: var(--wp--preset--font-size--small); }
+.wp-block-file > a:first-child { font-weight: 700; }
+.wp-block-file .wp-block-file__button { margin-left: 0 !important; }
+
+/* tables (results, schedules) */
+.ff-content .wp-block-table table { border-collapse: collapse; width: 100%; }
+.ff-content .wp-block-table th,
+.ff-content .wp-block-table td { border: 1px solid var(--wp--preset--color--rule); padding: 0.45em 0.7em; }
+.ff-content .wp-block-table thead { background: var(--wp--preset--color--ice); border-bottom: 2px solid var(--wp--preset--color--steel); }
+.ff-content .wp-block-table th { color: var(--wp--preset--color--navy); text-align: left; }
+.ff-content .wp-block-table.is-style-stripes tbody tr:nth-child(odd) { background: var(--wp--preset--color--frost); }
+.ff-content .wp-block-table figcaption { text-align: left; }
+
+/* "Notice" callout block style (Group or Paragraph -> Styles -> Notice) */
+.is-style-ff-notice {
+	background: var(--wp--preset--color--frost);
+	border-left: 4px solid var(--wp--preset--color--flag);
+	border-radius: 0 6px 6px 0;
+	padding: 0.9rem 1.2rem !important;
+}
+.is-style-ff-notice > :last-child { margin-bottom: 0; }
+
+/* prev / next */
+.ff-post-nav { gap: 1rem; font-size: var(--wp--preset--font-size--small); }
+.ff-post-nav a { font-weight: 600; text-decoration: none; }
+.ff-post-nav .post-navigation-link-next { margin-left: auto; text-align: right; }
+
+/* ---------- comments ---------- */
+.ff-comments { margin-top: var(--wp--preset--spacing--50); }
+.ff-comments .wp-block-comment-template { padding: 0; list-style: none; }
+.ff-comments .wp-block-comment-template ol { list-style: none; padding-left: 1.25rem; border-left: 2px solid var(--wp--preset--color--rule); }
+.ff-comment {
+	background: var(--wp--preset--color--paper);
+	border: 1px solid var(--wp--preset--color--rule);
+	border-radius: 8px;
+	padding: 1rem 1.25rem;
+	margin-bottom: 1rem;
+}
+.ff-comment .wp-block-comment-author-name { font-weight: 700; }
+.ff-comment .wp-block-comment-date { color: var(--wp--preset--color--steel); }
+.ff-comment .wp-block-comment-content p { margin: 0.5rem 0; }
+.ff-comment .wp-block-comment-date a,
+.ff-comment .wp-block-comment-reply-link a,
+.ff-comment .wp-block-comment-edit-link a { text-decoration: none; }
+.wp-block-post-comments-form input:not([type=submit]):not([type=checkbox]),
+.wp-block-post-comments-form textarea,
+.wp-block-search__input,
+.wp-block-archives-dropdown select {
+	font: inherit;
+	font-size: var(--wp--preset--font-size--small);
+	border: 1px solid var(--wp--preset--color--rule);
+	border-radius: 6px;
+	background: var(--wp--preset--color--paper);
+	color: var(--wp--preset--color--ink);
+	padding: 0.55em 0.75em;
+	width: 100%;
+}
+.wp-block-post-comments-form textarea { min-height: 8rem; }
+
+/* search: input + icon button share a frame */
+.wp-block-search__inside-wrapper { gap: 0.4rem; }
+.wp-block-search__button { margin-left: 0; border-radius: 6px; padding: 0.45em 0.7em; }
+.wp-block-search__button svg { fill: currentColor; }
+
+/* ---------- sidebar ---------- */
+.ff-plain-list,
+.ff-plain-list ul { list-style: none; padding: 0; margin: 0; }
+.ff-sidebar .ff-plain-list li,
+.ff-sidebar .wp-block-latest-comments__comment {
+	padding: 0.5rem 0;
+	border-bottom: 1px solid var(--wp--preset--color--frost);
+	font-size: var(--wp--preset--font-size--small);
+	line-height: 1.4;
+	margin: 0;
+}
+.ff-sidebar .ff-plain-list li:last-child,
+.ff-sidebar .wp-block-latest-comments__comment:last-child { border-bottom: 0; }
+.ff-sidebar .ff-plain-list a { text-decoration: none; font-weight: 600; color: var(--wp--preset--color--navy); }
+.ff-sidebar .ff-plain-list a:hover { color: var(--wp--preset--color--steel); text-decoration: underline; }
+.ff-sidebar .wp-block-latest-posts__post-date { display: block; color: var(--wp--preset--color--steel); font-size: 0.8rem; margin-top: 0.1rem; }
+.ff-sidebar .wp-block-latest-comments { padding: 0; margin: 0; }
+.ff-sidebar .wp-block-latest-comments__comment-meta { margin: 0; }
+.ff-sidebar .wp-block-categories li { display: flex; justify-content: space-between; gap: 0.5rem; color: var(--wp--preset--color--steel); }
+@media (min-width: 782px) {
+	.ff-layout__side { position: sticky; top: 1.5rem; align-self: flex-start; }
+	.admin-bar .ff-layout__side { top: calc(32px + 1.5rem); }
+}
+
+/* ---------- pagination ---------- */
+.ff-pagination { margin-top: var(--wp--preset--spacing--50); font-size: var(--wp--preset--font-size--small); }
+.ff-pagination a { text-decoration: none; }
+.ff-pagination .page-numbers { display: inline-block; min-width: 2.2em; padding: 0.3em 0.5em; text-align: center; border-radius: 6px; }
+.ff-pagination .page-numbers.current { background: var(--wp--preset--color--navy); color: var(--wp--preset--color--paper); }
+
+/* ---------- footer ---------- */
+.ff-footer { position: relative; }
+.ff-footer .ff-plain-list li { padding: 0.2rem 0; }
+.ff-footer .ff-plain-list a { text-decoration: none; }
+.ff-footer .ff-plain-list a:hover { text-decoration: underline; }
+.ff-footer .wp-block-search__input { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.25); color: var(--wp--preset--color--paper); }
+.ff-footer .wp-block-search__input::placeholder { color: var(--wp--preset--color--ice); opacity: 0.7; }
+.ff-footer .wp-block-search__button { background: var(--wp--preset--color--steel); }
+.ff-colophon { opacity: 0.75; margin: 0; }
+/* a snow-line along the top of the footer */
+.ff-footer::before {
+	content: "";
+	position: absolute;
+	left: 0; right: 0; top: -14px;
+	height: 15px;
+	background-color: var(--wp--preset--color--navy);
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 15' preserveAspectRatio='none'%3E%3Cpath d='M0 15L0 9.9L20 11.0L40 9.0L60 8.6L80 9.9L100 9.6L120 9.8L140 11.9L160 11.5L180 8.1L200 6.5L220 6.2L240 4.7L260 4.8L280 7.3L300 7.6L320 5.6L340 5.6L360 6.5L380 6.1L400 7.6L420 11.3L440 12.1L460 10.5L480 10.4L500 10.0L520 8.0L540 8.2L560 10.3L580 9.6L600 7.2L620 6.5L640 5.4L660 3.2L680 4.0L700 7.1L720 7.8L740 7.3L760 8.4L780 8.4L800 7.0L820 8.5L840 11.6L860 11.9L880 11.1L900 11.3L920 9.5L940 6.4L960 6.3L980 8.0L1000 7.3L1020 6.5L1040 7.0L1060 5.6L1080 3.3L1100 4.5L1120 7.3L1140 8.1L1160 9.2L1180 11.1L1200 10.2L1200 15Z'/%3E%3C/svg%3E") no-repeat 0 0 / 100% 15px;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 15' preserveAspectRatio='none'%3E%3Cpath d='M0 15L0 9.9L20 11.0L40 9.0L60 8.6L80 9.9L100 9.6L120 9.8L140 11.9L160 11.5L180 8.1L200 6.5L220 6.2L240 4.7L260 4.8L280 7.3L300 7.6L320 5.6L340 5.6L360 6.5L380 6.1L400 7.6L420 11.3L440 12.1L460 10.5L480 10.4L500 10.0L520 8.0L540 8.2L560 10.3L580 9.6L600 7.2L620 6.5L640 5.4L660 3.2L680 4.0L700 7.1L720 7.8L740 7.3L760 8.4L780 8.4L800 7.0L820 8.5L840 11.6L860 11.9L880 11.1L900 11.3L920 9.5L940 6.4L960 6.3L980 8.0L1000 7.3L1020 6.5L1040 7.0L1060 5.6L1080 3.3L1100 4.5L1120 7.3L1140 8.1L1160 9.2L1180 11.1L1200 10.2L1200 15Z'/%3E%3C/svg%3E") no-repeat 0 0 / 100% 15px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.ff-card { transition: box-shadow 0.2s ease, transform 0.2s ease; }
+	.ff-posts .ff-card:hover { transform: translateY(-2px); box-shadow: 0 1px 2px rgba(18, 35, 47, 0.05), 0 14px 32px -18px rgba(18, 35, 47, 0.35); }
+}

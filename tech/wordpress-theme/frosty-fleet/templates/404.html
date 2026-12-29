@@ -1,0 +1,46 @@
+<!-- wp:template-part {"slug":"header","tagName":"div","className":"ff-header-wrap"} /-->
+
+<!-- wp:group {"tagName":"main","className":"ff-main","style":{"spacing":{"margin":{"top":"var:preset|spacing|60"}}},"layout":{"type":"constrained","contentSize":"1120px"}} -->
+<main class="wp-block-group ff-main" style="margin-top:var(--wp--preset--spacing--60)">
+	<!-- wp:columns {"className":"ff-layout","style":{"spacing":{"blockGap":{"left":"var:preset|spacing|60","top":"var:preset|spacing|50"}}}} -->
+	<div class="wp-block-columns ff-layout">
+		<!-- wp:column {"width":"68%","className":"ff-layout__main"} -->
+		<div class="wp-block-column ff-layout__main" style="flex-basis:68%">
+			<!-- wp:group {"className":"ff-card","layout":{"type":"default"}} -->
+			<div class="wp-block-group ff-card">
+				<!-- wp:group {"className":"ff-card__body","layout":{"type":"default"}} -->
+				<div class="wp-block-group ff-card__body">
+					<!-- wp:paragraph {"className":"ff-kicker"} -->
+					<p class="ff-kicker">404 · Iced in</p>
+					<!-- /wp:paragraph -->
+					<!-- wp:heading {"level":1} -->
+					<h1 class="wp-block-heading">This page drifted off the course.</h1>
+					<!-- /wp:heading -->
+					<!-- wp:paragraph -->
+					<p>The link may be old or the page may have moved. Try a search, or head back to the latest posts.</p>
+					<!-- /wp:paragraph -->
+					<!-- wp:search {"label":"Search","showLabel":false,"buttonText":"Search","buttonUseIcon":true} /-->
+					<!-- wp:buttons -->
+					<div class="wp-block-buttons">
+						<!-- wp:button -->
+						<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/">Back to the latest posts</a></div>
+						<!-- /wp:button -->
+					</div>
+					<!-- /wp:buttons -->
+				</div>
+				<!-- /wp:group -->
+			</div>
+			<!-- /wp:group -->
+		</div>
+		<!-- /wp:column -->
+		<!-- wp:column {"width":"32%","className":"ff-layout__side"} -->
+		<div class="wp-block-column ff-layout__side" style="flex-basis:32%">
+			<!-- wp:template-part {"slug":"sidebar","tagName":"aside"} /-->
+		</div>
+		<!-- /wp:column -->
+	</div>
+	<!-- /wp:columns -->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"div"} /-->

@@ -1,0 +1,28 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Night Watch",
+	"settings": {
+		"color": {
+			"palette": [
+				{ "slug": "ink",   "name": "Ink",   "color": "#e8f1f4" },
+				{ "slug": "navy",  "name": "Harbor Navy", "color": "#bcd9e4" },
+				{ "slug": "steel", "name": "Steel Water", "color": "#86bad0" },
+				{ "slug": "rule",  "name": "Rime",  "color": "#234152" },
+				{ "slug": "ice",   "name": "Ice",   "color": "#14293a" },
+				{ "slug": "frost", "name": "Frost", "color": "#0b1720" },
+				{ "slug": "paper", "name": "Snow",  "color": "#101f29" },
+				{ "slug": "flag",  "name": "Burgee", "color": "#e08a4f" }
+			]
+		}
+	},
+	"styles": {
+		"elements": {
+			"button": {
+				"color": { "background": "#86bad0", "text": "#0b1720" },
+				":hover": { "color": { "background": "#bcd9e4", "text": "#0b1720" } }
+			}
+		},
+		"css": ".ff-header .wp-block-site-logo img{filter:invert(1);mix-blend-mode:screen}.ff-footer{background-color:#07111a !important}.ff-footer::before{background-color:#07111a}.ff-footer h2,.ff-footer .wp-block-heading{color:#e8f1f4 !important}.ff-footer,.ff-footer a{color:#bcd9e4 !important}.ff-header-wrap::after{background-color:#bcd9e4}.ff-header{border-bottom-color:#bcd9e4}.ff-card,.ff-panel{box-shadow:none}.ff-pagination .page-numbers.current{color:#0b1720}body.home:not(.paged) .ff-posts .wp-block-post:first-child .ff-card__body::before{color:#0b1720}"
+	}
+}
